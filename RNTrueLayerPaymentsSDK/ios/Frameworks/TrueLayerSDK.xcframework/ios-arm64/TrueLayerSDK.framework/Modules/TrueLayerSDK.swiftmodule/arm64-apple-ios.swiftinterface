@@ -1,0 +1,413 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-ios14.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TrueLayerSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import Foundation
+import Swift
+import TrueLayerAPI
+import TrueLayerArchitecture
+import TrueLayerCore
+import TrueLayerLogger
+import TrueLayerNetwork
+import TrueLayerUI
+import TrueLayerUtils
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc public class TrueLayerSDKResources : ObjectiveC.NSObject {
+  @objc public class var bundle: Foundation.Bundle {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension TrueLayerSDK.TrueLayer {
+  public enum Environment {
+    case production
+    case sandbox
+    public static func == (a: TrueLayerSDK.TrueLayer.Environment, b: TrueLayerSDK.TrueLayer.Environment) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.AdditionalConfiguration {
+  public enum Key : Swift.String {
+    case customIntegrationType
+    case customIntegrationVersion
+    case hp2OptOut
+    case hp2ManualSelectionOnly
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public struct Context {
+    public let identifier: Swift.String
+    public let token: Swift.String
+    public let redirectURL: Foundation.URL
+    public let preferences: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Preferences
+    public init(identifier: Swift.String, token: Swift.String, redirectURL: Foundation.URL, preferences: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Preferences)
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public enum Error : Swift.Error, Swift.Equatable {
+    case authorizationFailed
+    case connectionIssues
+    case generic(reason: Swift.String)
+    case invalidToken
+    case invalidRedirectURI(_: [Swift.String])
+    case mandateExpired
+    case mandateNotFound
+    case mandateRejected
+    case providerOffline
+    case revoked
+    case constraintViolation
+    case sdkNotConfigured
+    case serverError
+    case providerError
+    case providerRejected
+    case invalidRequest
+    case invalidSortCode
+    case invalidMandateState
+    case unknownError
+    case unexpectedBehavior
+    case userCanceled
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Error, b: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Error) -> Swift.Bool
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public struct Preferences {
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init(presentationStyle: TrueLayerSDK.TrueLayer.PresentationStyle, shouldShowResultScreen: Swift.Bool = true, maximumResultScreenTimeout: Foundation.TimeInterval? = nil)
+    #endif
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public struct ProcessResult {
+    public struct Success {
+      public let state: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State
+    }
+    public struct Failure : Swift.Error {
+      public let error: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Error
+    }
+    public let result: Swift.Result<TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ProcessResult.Success, TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ProcessResult.Failure>
+    public let resultShown: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ResultShown
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public enum ResultShown {
+    case noneShown
+    case noneInvalidState
+    case success
+    case initiated
+    case authorizationFailed
+    case expired
+    case genericFailed
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ResultShown, b: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ResultShown) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public enum State {
+    case authorized
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State, b: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate {
+  public enum Status : Swift.Equatable {
+    case authorizationRequired
+    case authorizing
+    case authorized
+    case revoked
+    case failed
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Status, b: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Status) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public struct Context {
+    public let identifier: Swift.String
+    public let token: Swift.String
+    public let redirectURL: Foundation.URL
+    public let preferences: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Preferences
+    public init(identifier: Swift.String, token: Swift.String, redirectURL: Foundation.URL, preferences: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Preferences)
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public enum Error : Swift.Error, Swift.Equatable {
+    case authorizationFailed
+    case connectionIssues
+    case generic(reason: Swift.String)
+    case invalidToken
+    case invalidRedirectURI(_: [Swift.String])
+    case paymentExpired
+    case paymentNotFound
+    case paymentRejected
+    case providerOffline
+    case sdkNotConfigured
+    case serverError
+    case blocked
+    case invalidAccountDetails
+    case invalidAccountHolderName
+    case invalidCredentials
+    case invalidRemitterAccount
+    case invalidBeneficiaryAccount
+    case invalidRequest
+    case invalidSortCode
+    case insufficientFunds
+    case notAuthorized
+    case paymentLimitExceeded
+    case providerError
+    case providerExpired
+    case providerRejected
+    case schemeUnavailable
+    case invalidOtp
+    case unknownError
+    case userCanceledAtProvider
+    case verificationDeclined
+    case unexpectedBehavior
+    case userCanceled
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Error, b: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Error) -> Swift.Bool
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public struct Preferences {
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init(presentationStyle: TrueLayerSDK.TrueLayer.PresentationStyle, preferredCountryCode: Swift.String? = nil, shouldShowResultScreen: Swift.Bool = true, maximumResultScreenTimeout: Foundation.TimeInterval? = nil)
+    #endif
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public struct ProcessResult {
+    public struct Success {
+      public let state: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State
+    }
+    public struct Failure : Swift.Error {
+      public let error: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Error
+    }
+    public let result: Swift.Result<TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ProcessResult.Success, TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ProcessResult.Failure>
+    public let resultShown: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ResultShown
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public enum ResultShown {
+    case noneShown
+    case noneInvalidState
+    case success
+    case initiated
+    case insufficientFunds
+    case paymentLimitExceeded
+    case userCanceledAtProvider
+    case authorizationFailed
+    case expired
+    case invalidAccountDetails
+    case genericFailed
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ResultShown, b: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ResultShown) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public enum State {
+    case authorized
+    case executed
+    case settled
+    case wait
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State, b: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment {
+  public enum Status : Swift.Equatable {
+    case authorizationRequired
+    case authorizing
+    case authorized
+    case executed
+    case settled
+    case failed
+    public static func == (a: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Status, b: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Status) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+public enum TrueLayer {
+}
+extension TrueLayerSDK.TrueLayer {
+  public enum Payments {
+    public static let manager: TrueLayerSDK.TrueLayer.Payments.Manager
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments {
+  public enum Models {
+  }
+  public enum AdditionalConfiguration {
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models {
+  public enum SinglePayment {
+  }
+  public enum Mandate {
+  }
+}
+extension TrueLayerSDK.TrueLayer.Payments.Models {
+  @available(*, unavailable, renamed: "SinglePayment")
+  public typealias Payment = TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment
+}
+extension TrueLayerSDK.TrueLayer.Payments {
+  @available(*, unavailable, renamed: "Models.SinglePayment.State")
+  public typealias PaymentState = TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State
+  @available(*, unavailable, renamed: "Models.SinglePayment.Error")
+  public typealias Error = TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Error
+}
+extension TrueLayerSDK.TrueLayer.Payments {
+  @_hasMissingDesignatedInitializers public class Manager {
+    @objc deinit
+    public func configure(environment: TrueLayerSDK.TrueLayer.Environment, visualSettings: any TrueLayerSDK.VisualSettingsProvider = DefaultVisualSettings(), additionalConfiguration: [TrueLayerSDK.TrueLayer.Payments.AdditionalConfiguration.Key : Swift.String] = [:]) async
+    #if compiler(>=5.3) && $NonescapableTypes
+    public func processSinglePayment(context: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Context, then completion: ((TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ProcessResult) -> Swift.Void)?)
+    #endif
+    #if compiler(>=5.3) && $NonescapableTypes
+    @available(*, deprecated, message: "Use `processSinglePayment` with `TrueLayer.Payments.Models.SinglePayment.ProcessResult` in the completion handler.")
+    public func processSinglePayment(context: TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Context, then completion: ((Swift.Result<TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State, TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Error>) -> Swift.Void)?)
+    #endif
+    public func singlePaymentStatus(paymentIdentifier: Swift.String, resourceToken: Swift.String) async throws -> TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Status
+    #if compiler(>=5.3) && $NonescapableTypes
+    public func processMandate(context: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Context, then completion: ((TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ProcessResult) -> Swift.Void)?)
+    #endif
+    #if compiler(>=5.3) && $NonescapableTypes
+    @available(*, deprecated, message: "Use `processMandate` with `TrueLayer.Payments.Models.Mandate.ProcessResult` in the completion handler.")
+    public func processMandate(context: TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Context, then completion: ((Swift.Result<TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State, TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Error>) -> Swift.Void)?)
+    #endif
+    public func mandateStatus(mandateIdentifier: Swift.String, resourceToken: Swift.String) async throws -> TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Status
+  }
+}
+extension TrueLayerSDK.TrueLayer {
+  public enum PresentationStyle : Swift.Equatable {
+    case present(on: UIKit.UIViewController, style: UIKit.UIModalPresentationStyle = .automatic)
+    public static func == (lhs: TrueLayerSDK.TrueLayer.PresentationStyle, rhs: TrueLayerSDK.TrueLayer.PresentationStyle) -> Swift.Bool
+  }
+}
+extension UIKit.UIColor {
+  convenience public init(lightAppearance: UIKit.UIColor, darkAppearance: UIKit.UIColor)
+}
+public protocol VisualSettingsProvider {
+  var colors: any TrueLayerSDK.ColorProvider { get }
+  @available(*, deprecated, renamed: "customFontFamilyName", message: "Use customFontFamilyName instead.")
+  var fontFamilyName: Swift.String { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  var customFontFamilyName: Swift.String? { get }
+  #endif
+}
+extension TrueLayerSDK.VisualSettingsProvider {
+  public var fontFamilyName: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var customFontFamilyName: Swift.String? {
+    get
+  }
+  #endif
+}
+public protocol ColorProvider : TrueLayerSDK.AccessoryColor, TrueLayerSDK.BackgroundColor, TrueLayerSDK.ContentColor {
+}
+public struct DefaultVisualSettings : TrueLayerSDK.VisualSettingsProvider {
+  public let colors: any TrueLayerSDK.ColorProvider
+  public let customFontFamilyName: Swift.String?
+  public init()
+}
+public protocol BackgroundColor {
+  var backgroundPrimary: UIKit.UIColor { get }
+  var backgroundSecondary: UIKit.UIColor { get }
+  var backgroundActionPrimary: UIKit.UIColor { get }
+  var backgroundCell: UIKit.UIColor { get }
+}
+extension TrueLayerSDK.BackgroundColor {
+  public var backgroundPrimary: UIKit.UIColor {
+    get
+  }
+  public var backgroundSecondary: UIKit.UIColor {
+    get
+  }
+  public var backgroundActionPrimary: UIKit.UIColor {
+    get
+  }
+  public var backgroundCell: UIKit.UIColor {
+    get
+  }
+}
+public protocol ContentColor {
+  var contentPrimary: UIKit.UIColor { get }
+  var contentSecondary: UIKit.UIColor { get }
+  var contentPrimaryInverted: UIKit.UIColor { get }
+  var contentAction: UIKit.UIColor { get }
+  var contentError: UIKit.UIColor { get }
+}
+extension TrueLayerSDK.ContentColor {
+  public var contentPrimary: UIKit.UIColor {
+    get
+  }
+  public var contentSecondary: UIKit.UIColor {
+    get
+  }
+  public var contentPrimaryInverted: UIKit.UIColor {
+    get
+  }
+  public var contentAction: UIKit.UIColor {
+    get
+  }
+  public var contentError: UIKit.UIColor {
+    get
+  }
+}
+public protocol AccessoryColor {
+  var separator: UIKit.UIColor { get }
+  var uiElementBorder: UIKit.UIColor { get }
+}
+extension TrueLayerSDK.AccessoryColor {
+  public var separator: UIKit.UIColor {
+    get
+  }
+  public var uiElementBorder: UIKit.UIColor {
+    get
+  }
+}
+extension TrueLayerSDK.TrueLayer.Environment : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Environment : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.AdditionalConfiguration.Key : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Payments.AdditionalConfiguration.Key : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.AdditionalConfiguration.Key : Swift.RawRepresentable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ResultShown : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate.ResultShown : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate.State : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.Mandate.Status : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ResultShown : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.ResultShown : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State : Swift.Equatable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.State : Swift.Hashable {}
+extension TrueLayerSDK.TrueLayer.Payments.Models.SinglePayment.Status : Swift.Hashable {}

@@ -1,0 +1,23 @@
+{
+  "amount_in_minor" : 1,
+  "currency" : "EUR",
+  "id" : "1dc4c795-343f-4e41-b9e1-6377f7971502",
+  "payment_method" : {
+    "beneficiary" : {
+      "account_holder_name" : "Test",
+      "reference" : "Test",
+      "type" : "external_account"
+    },
+    "provider_selection" : {
+      "scheme_selection" : {
+        "type" : "user_selected"
+      },
+      "type" : "user_selected"
+    },
+    "type" : "bank_transfer"
+  },
+  "status" : "authorization_required",
+  "user" : {
+    "id" : "a364134f-cc07-4cfb-9e50-cc2bb018b496"
+  }
+}

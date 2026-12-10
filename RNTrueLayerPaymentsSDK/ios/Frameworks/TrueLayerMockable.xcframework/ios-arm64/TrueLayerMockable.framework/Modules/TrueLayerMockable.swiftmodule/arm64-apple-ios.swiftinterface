@@ -1,0 +1,285 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-ios14.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TrueLayerMockable
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import Foundation
+import Swift
+import TrueLayerNetwork
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc public class TrueLayerMockableResources : ObjectiveC.NSObject {
+  @objc public class var bundle: Foundation.Bundle {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension TrueLayerMockable.File.Shared.AIS {
+  public enum Legals : Swift.String {
+    case modalSmallPrint
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+}
+extension TrueLayerMockable.File.Mandate {
+  public enum Get : Swift.String {
+    case authorizationRequired
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum AuthorizationFlowResponse : Swift.String {
+    case providerSelection
+    case consentThenRedirect
+    case redirect
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum Legals : Swift.String {
+    case topLevel
+    case nested
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum Cancel : Swift.String {
+    case empty
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+}
+public enum File {
+}
+extension TrueLayerMockable.File {
+  public enum SinglePayment {
+  }
+  public enum Mandate {
+  }
+  public enum Shared {
+  }
+}
+extension TrueLayerMockable.File.Shared.PIS {
+  public enum Legals : Swift.String {
+    case smallPrint
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+}
+extension TrueLayerMockable.File.Shared {
+  public enum Miscellaneous : Swift.String {
+    case merchantConfiguration
+    case merchantConfigurationRegulated
+    case merchantConfigurationFallback
+    case recentlyUsedProviders
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum Fallback : Swift.String {
+    case success
+    case failure
+    case successRedirect
+    case openInBrowser
+    case unknown
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+}
+extension TrueLayerMockable.File.Shared {
+  public enum AIS {
+  }
+  public enum PIS {
+  }
+}
+extension TrueLayerMockable.File.SinglePayment {
+  public enum AuthorizationFlowResponse : Swift.String {
+    case providerSelectionSingleCountry
+    case providerSelectionMultipleCountries
+    case consentThenRedirect
+    case syntheticConsentAISPIS
+    case syntheticConsentPISOnly
+    case userAccountSelection
+    case userAccountSelectionSingleAccount
+    case consentThenAdditionalInputs
+    case ibanAdditionalInputs
+    case ibanThenUsernamePasswordAdditionalInputs
+    case multiTextAdditionalInputs
+    case optionalOnlyTextAdditionalInputs
+    case textAndSelectAdditionalInputs
+    case selectOnlyAdditionalInputs
+    case smallSelectOnlyAdditionalInputs
+    case textWithImageAdditionalInputs
+    case redirect
+    case wait
+    case providerHasInternalServerError
+    case schemeSelection
+    case providerSelectionIrelandOnly
+    case providersInfoGbpUk
+    case providersInfoEurIreland
+    case accountSelectionAdditionalInputs
+    case usernamePasswordAdditionalInputs
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum GetPaymentResponse : Swift.String {
+    case authorizationRequired
+    case preselectedProvider
+    case preselectedProviderSignupPlus
+    case preselectedProviderBranches
+    case userSelectedProviderBranchAndSchemes
+    case wait
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum PaymentProviderResponse : Swift.String {
+    case information
+    case unhealthyProvider
+    case userPrimingTrue
+    case userPrimingFalse
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum PaymentProvidersResponse : Swift.String {
+    case configuration
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum Legals : Swift.String {
+    case topLevel
+    case nested
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum AdditionalInputs : Swift.String {
+    case helpText
+    case localizations
+    case submitFormError
+    case submitFormErrorInSelect
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+  public enum SchemeSelection : Swift.String {
+    case autoSubmit
+    case select
+    public var rawValue: Swift.String {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+  }
+}
+extension TrueLayerMockable.File.Shared.AIS.Legals : Swift.Equatable {}
+extension TrueLayerMockable.File.Shared.AIS.Legals : Swift.Hashable {}
+extension TrueLayerMockable.File.Shared.AIS.Legals : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Mandate.Get : Swift.Equatable {}
+extension TrueLayerMockable.File.Mandate.Get : Swift.Hashable {}
+extension TrueLayerMockable.File.Mandate.Get : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Mandate.AuthorizationFlowResponse : Swift.Equatable {}
+extension TrueLayerMockable.File.Mandate.AuthorizationFlowResponse : Swift.Hashable {}
+extension TrueLayerMockable.File.Mandate.AuthorizationFlowResponse : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Mandate.Legals : Swift.Equatable {}
+extension TrueLayerMockable.File.Mandate.Legals : Swift.Hashable {}
+extension TrueLayerMockable.File.Mandate.Legals : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Mandate.Cancel : Swift.Equatable {}
+extension TrueLayerMockable.File.Mandate.Cancel : Swift.Hashable {}
+extension TrueLayerMockable.File.Mandate.Cancel : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Shared.PIS.Legals : Swift.Equatable {}
+extension TrueLayerMockable.File.Shared.PIS.Legals : Swift.Hashable {}
+extension TrueLayerMockable.File.Shared.PIS.Legals : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Shared.Miscellaneous : Swift.Equatable {}
+extension TrueLayerMockable.File.Shared.Miscellaneous : Swift.Hashable {}
+extension TrueLayerMockable.File.Shared.Miscellaneous : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.Shared.Fallback : Swift.Equatable {}
+extension TrueLayerMockable.File.Shared.Fallback : Swift.Hashable {}
+extension TrueLayerMockable.File.Shared.Fallback : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.AuthorizationFlowResponse : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.AuthorizationFlowResponse : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.AuthorizationFlowResponse : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.GetPaymentResponse : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.GetPaymentResponse : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.GetPaymentResponse : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProviderResponse : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProviderResponse : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProviderResponse : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProvidersResponse : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProvidersResponse : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.PaymentProvidersResponse : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.Legals : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.Legals : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.Legals : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.AdditionalInputs : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.AdditionalInputs : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.AdditionalInputs : Swift.RawRepresentable {}
+extension TrueLayerMockable.File.SinglePayment.SchemeSelection : Swift.Equatable {}
+extension TrueLayerMockable.File.SinglePayment.SchemeSelection : Swift.Hashable {}
+extension TrueLayerMockable.File.SinglePayment.SchemeSelection : Swift.RawRepresentable {}
