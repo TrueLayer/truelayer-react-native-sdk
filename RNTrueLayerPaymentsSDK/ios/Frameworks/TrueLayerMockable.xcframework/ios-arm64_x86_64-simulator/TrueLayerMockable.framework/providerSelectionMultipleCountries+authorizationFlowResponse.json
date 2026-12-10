@@ -1,0 +1,232 @@
+{
+  "authorization_flow": {
+    "actions": {
+      "next": {
+        "type": "provider_selection",
+        "providers": [
+          {
+            "id": "ob-bank-name-gb",
+            "display_name": "Mock Bank GB",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "GB",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-gb-2",
+            "display_name": "Mock Bank GB 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "GB",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-gb-3",
+            "display_name": "Mock Bank GB 3",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "GB",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-gb-4",
+            "display_name": "Mock Bank GB 4",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "GB",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-gb-5",
+            "display_name": "Mock Bank GB 5",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "GB",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-fr",
+            "display_name": "Mock Bank FR",
+            "icon_uri": "",
+            "logo_uri": "",
+            "bg_color": "",
+            "country_code": "FR",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-fr-2",
+            "display_name": "Mock Bank FR 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "FR",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-de",
+            "display_name": "Mock Bank DE",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "DE",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-de-2",
+            "display_name": "Mock Bank DE 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "DE",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-pt",
+            "display_name": "Mock Bank PT",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "PT",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-ie",
+            "display_name": "Mock Bank IE",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "IE",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-ie-2",
+            "display_name": "Mock Bank IE 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "IE",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-nl",
+            "display_name": "Mock Bank NL",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "NL",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-nl-2",
+            "display_name": "Mock Bank NL 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "NL",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-lt",
+            "display_name": "Mock Bank LT",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "LT",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-lt-2",
+            "display_name": "Mock Bank LT 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "LT",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-pl",
+            "display_name": "Mock Bank PL",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "PL",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-pl-2",
+            "display_name": "Mock Bank PL 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "PL",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-es",
+            "display_name": "Mock Bank ES",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "ES",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+          {
+            "id": "ob-bank-name-es-2",
+            "display_name": "Mock Bank ES 2",
+            "icon_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/icon/generic.svg",
+            "logo_uri": "https://truelayer-provider-assets.s3.amazonaws.com/global/logos/generic.svg",
+            "bg_color": "#000000",
+            "country_code": "ES",
+            "availability": {
+              "recommended_status": "healthy"
+            }
+          },
+        ]
+      }
+    }
+  },
+  "status": "authorizing"
+}

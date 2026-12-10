@@ -15,7 +15,10 @@ Pod::Spec.new do |s|
   s.author          = package["author"]
   s.source          = { :git => package["repository"], :tag => "#{s.version}" }
 
-  s.source_files    = "ios/**/*.{h,m,mm,swift}"
+  s.source_files    = "ios/*.{h,m,mm,swift}"
+
+  # CocoaPods Trunk is read-only, so the iOS SDK ships here. Update with scripts/sync_ios_frameworks.sh.
+  s.vendored_frameworks = "ios/Frameworks/*.xcframework"
 
   s.dependency "React-Core"
 
@@ -41,5 +44,4 @@ Pod::Spec.new do |s|
       s.dependency "ReactCommon/turbomodule/core"
     end
   end
-  s.dependency "TrueLayerPaymentsSDK", '4.1.8'
 end

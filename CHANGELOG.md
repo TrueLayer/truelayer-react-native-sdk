@@ -1,6 +1,11 @@
 # CHANGELOG
 All notable changes to this project will be documented in this file. To know better on how to write and maintain a changelog, refer to [this link](https://keepachangelog.com/en/1.0.0/).
 
+## [3.1.5]
+
+- Updated the underlying iOS SDK to version [4.1.11](https://docs.truelayer.com/docs/ios-sdk-release-history).
+- The iOS SDK is now included in this package instead of being installed from CocoaPods Trunk, which no longer accepts new versions.
+
 ## [3.1.4]
 
 - Updated the underlying iOS SDK to version [4.1.8](https://docs.truelayer.com/docs/ios-sdk-release-history).

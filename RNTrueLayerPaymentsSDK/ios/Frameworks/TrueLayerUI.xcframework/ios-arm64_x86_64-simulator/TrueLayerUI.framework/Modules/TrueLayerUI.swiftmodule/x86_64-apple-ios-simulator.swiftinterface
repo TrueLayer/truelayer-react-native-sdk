@@ -1,0 +1,137 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target x86_64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TrueLayerUI
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import Combine
+import QuartzCore.CoreAnimation
+import CoreGraphics
+import DeveloperToolsSupport
+import Foundation
+import QuartzCore
+import Swift
+import SwiftUI
+import TrueLayerAPI
+import TrueLayerArchitecture
+import TrueLayerCore
+import TrueLayerLogger
+import TrueLayerNetwork
+import TrueLayerUtils
+import UIKit.UIFont
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc public class TrueLayerUIResources : ObjectiveC.NSObject {
+  @objc public class var bundle: Foundation.Bundle {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum TrueLayerUIFontFamily : Swift.Sendable {
+  public enum Manrope : Swift.Sendable {
+    public static let bold: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let extraBold: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let extraLight: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let light: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let medium: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let regular: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let semiBold: TrueLayerUI.TrueLayerUIFontConvertible
+    public static let all: [TrueLayerUI.TrueLayerUIFontConvertible]
+  }
+  public static let allCustomFonts: [TrueLayerUI.TrueLayerUIFontConvertible]
+  public static func registerAllCustomFonts()
+}
+public struct TrueLayerUIFontConvertible : Swift.Sendable {
+  public let name: Swift.String
+  public let family: Swift.String
+  public let path: Swift.String
+  public typealias Font = UIKit.UIFont
+  public func font(size: CoreFoundation.CGFloat) -> TrueLayerUI.TrueLayerUIFontConvertible.Font
+  @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+  public func swiftUIFont(size: CoreFoundation.CGFloat) -> SwiftUICore.Font
+  public func register()
+}
+extension UIKit.UIFont {
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init?(font: TrueLayerUI.TrueLayerUIFontConvertible, size: CoreFoundation.CGFloat)
+  #endif
+}
+extension TrueLayerUI.Analytics {
+  public enum Environment {
+    case development
+    case sandbox
+    case production
+    public static func == (a: TrueLayerUI.Analytics.Environment, b: TrueLayerUI.Analytics.Environment) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+}
+extension TrueLayerUI.Analytics {
+  public enum IntegrationType : Swift.Equatable {
+    case objC
+    case reactNative(version: Swift.String)
+    case undefined
+    public static func == (a: TrueLayerUI.Analytics.IntegrationType, b: TrueLayerUI.Analytics.IntegrationType) -> Swift.Bool
+  }
+}
+extension TrueLayerUI.Analytics {
+  @_hasMissingDesignatedInitializers public class Manager {
+    convenience public init(in environment: TrueLayerUI.Analytics.Environment, resourceToken: Swift.String, sdkVersion: Swift.String, integrationType: TrueLayerUI.Analytics.IntegrationType)
+    @objc deinit
+  }
+}
+public enum Analytics {
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@available(iOS 15.0, *)
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func cornerRadius(cornerRadius: CoreFoundation.CGFloat, strokeStyle: some ShapeStyle, strokeLineWidth: CoreFoundation.CGFloat) -> some SwiftUICore.View
+  
+}
+extension TrueLayerUI.Analytics.Environment : Swift.Equatable {}
+extension TrueLayerUI.Analytics.Environment : Swift.Hashable {}

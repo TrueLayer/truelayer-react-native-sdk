@@ -1,0 +1,94 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-ios14.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TrueLayerUtils
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import Foundation
+import Swift
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol BundleInformationProvider {
+  var name: Swift.String { get }
+  var version: Swift.String { get }
+}
+extension Foundation.Bundle : TrueLayerUtils.BundleInformationProvider {
+  public var name: Swift.String {
+    get
+  }
+  public var version: Swift.String {
+    get
+  }
+}
+public protocol LocaleInformationProvider {
+  static var preferredLanguages: [Swift.String] { get }
+  var preferredLanguages: [Swift.String] { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  var languageCode: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var deviceRegion: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var deviceLanguage: Swift.String? { get }
+  #endif
+}
+extension TrueLayerUtils.LocaleInformationProvider {
+  public var preferredLanguages: [Swift.String] {
+    get
+  }
+}
+extension Foundation.Locale : TrueLayerUtils.LocaleInformationProvider {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var deviceRegion: Swift.String? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var deviceLanguage: Swift.String? {
+    get
+  }
+  #endif
+}
+@_hasMissingDesignatedInitializers public class IsoCountryCodes {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func find(key: Swift.String) -> TrueLayerUtils.IsoCountryInfo?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func searchByName(_ name: Swift.String) -> TrueLayerUtils.IsoCountryInfo?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func searchByNumeric(_ numeric: Swift.String) -> TrueLayerUtils.IsoCountryInfo?
+  #endif
+  public class func searchByCurrency(_ currency: Swift.String) -> [TrueLayerUtils.IsoCountryInfo]
+  public class func searchByCallingCode(_ calllingCode: Swift.String) -> [TrueLayerUtils.IsoCountryInfo]
+  @objc deinit
+}
+public struct IsoCountryInfo {
+  public let name: Swift.String
+  public let numeric: Swift.String
+  public let alpha2: Swift.String
+  public let alpha3: Swift.String
+  public let calling: Swift.String
+  public let currency: Swift.String
+  public let continent: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var flag: Swift.String? {
+    get
+  }
+  #endif
+  public var fractionDigits: Swift.Int
+}
+@_hasMissingDesignatedInitializers public class IsoCountries {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func flag(countryCode: Swift.String) -> Swift.String?
+  #endif
+  public static let allCountries: [TrueLayerUtils.IsoCountryInfo]
+  @objc deinit
+}
+public protocol TimezoneInformationProvider {
+  var identifier: Swift.String { get }
+}
+extension Foundation.TimeZone : TrueLayerUtils.TimezoneInformationProvider {
+}
